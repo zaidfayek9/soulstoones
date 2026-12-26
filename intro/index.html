@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soulstoones — wrap intro</title>
+<meta name="theme-color" content="#f4ece1">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../assets/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<!-- Demo page. On the live site this overlay sits in front of the shop page. -->
+<main class="site"><div><h1>SOULSTOONES</h1><p>(the shop appears here after the intro)</p></div></main>
+
+<div id="intro" role="dialog" aria-modal="true" aria-label="Soulstoones intro">
+  <div class="stage">
+    <svg id="art" viewBox="70 95 260 450" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="stone-shadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#2b2018" stop-opacity=".18"/>
+          <stop offset=".65" stop-color="#2b2018" stop-opacity=".07"/>
+          <stop offset="1" stop-color="#2b2018" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="600">
+          <g id="masklayer" fill="none" stroke="#fff" stroke-linecap="round"></g>
+        </mask>
+      </defs>
+
+      <g id="back"></g>
+
+      <g class="stone">
+        <ellipse cx="200" cy="503" rx="100" ry="15" fill="url(#stone-shadow)"/>
+        <polygon points="198 252 232 262 262 292 281 340 284 392 272 442 248 478 212 494 176 490 146 468 126 428 118 380 120 330 140 288 168 262" fill="#6a4a33"/>
+        <polygon points="196 358 232 262 262 292 281 340" fill="#2b2018" fill-opacity="0.12"/>
+        <polygon points="196 358 281 340 284 392" fill="#2b2018" fill-opacity="0.22"/>
+        <polygon points="196 358 284 392 272 442 248 478" fill="#2b2018" fill-opacity="0.3"/>
+        <polygon points="196 358 248 478 212 494" fill="#2b2018" fill-opacity="0.34"/>
+        <polygon points="196 358 212 494 176 490 146 468" fill="#2b2018" fill-opacity="0.26"/>
+        <polygon points="196 358 146 468 126 428" fill="#2b2018" fill-opacity="0.16"/>
+        <polygon points="196 358 126 428 118 380 120 330" fill="#2b2018" fill-opacity="0.1"/>
+        <polygon points="196 358 120 330 140 288 168 262 198 252 232 262" fill="#2b2018" fill-opacity="0.06"/>
+        <polygon points="196 358 118 380 120 330 140 288 168 262 198 252" fill="#fbf7f0" fill-opacity=".10"/>
+        <g stroke="#2b2018" stroke-opacity=".10" stroke-width="1">
+          <line x1="196" y1="358" x2="232" y2="262"/>
+          <line x1="196" y1="358" x2="284" y2="392"/>
+          <line x1="196" y1="358" x2="212" y2="494"/>
+          <line x1="196" y1="358" x2="126" y2="428"/>
+          <line x1="196" y1="358" x2="120" y2="330"/>
+        </g>
+        <polygon points="198 252 232 262 262 292 281 340 284 392 272 442 248 478 212 494 176 490 146 468 126 428 118 380 120 330 140 288 168 262" fill="none" stroke="#2b2018" stroke-opacity=".42" stroke-width="1"/>
+        <!-- When a clean photo of a real piece arrives, replace the stone group above with:
+        <image href="../assets/piece.webp" x="118" y="252" width="166" height="242" preserveAspectRatio="xMidYMid slice"/>
+        and leave the cord layers exactly as they are. -->
+      </g>
+
+      <g id="front"></g>
+      <g id="weave" mask="url(#reveal)"></g>
+      <g id="knots"></g>
+    </svg>
+
+    <h2 class="word">SOULSTOONES</h2>
+    <p class="tag">One stone, one cord, one pair of hands.</p>
+    <button id="enter" type="button" disabled>Enter</button>
+  </div>
+  <button id="skip" type="button">Skip</button>
+</div>
+
+<script src="intro.js"></script>
+</body>
+</html>
